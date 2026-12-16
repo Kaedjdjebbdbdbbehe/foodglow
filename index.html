@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A1412" />
+  <title>LA FORNO — القائمة الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       نظام التصميم والألوان — LA FORNO Gourmet Template
+    ========================================================================= */
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3ECE2;
+      --text: #1B1512;
+      --text-muted: #6E6259;
+      --border: #EAE0D5;
+      --primary: #C84B31;
+      --primary-hover: #A93B24;
+      --primary-soft: rgba(200, 75, 49, 0.1);
+      --gold: #D98A1A;
+      --whatsapp: #16A34A;
+      --whatsapp-hover: #15803D;
+      --shadow-sm: 0 2px 10px rgba(27, 21, 18, 0.05);
+      --shadow-md: 0 10px 30px rgba(27, 21, 18, 0.09);
+      --shadow-lg: 0 20px 50px rgba(27, 21, 18, 0.18);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --skeleton-1: #EFE8DE;
+      --skeleton-2: #F8F3EC;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12100E;
+      --surface: #1C1917;
+      --surface-alt: #272320;
+      --text: #FAF6F0;
+      --text-muted: #A69B92;
+      --border: #2E2925;
+      --primary: #E05A3F;
+      --primary-hover: #C84B31;
+      --primary-soft: rgba(224, 90, 63, 0.16);
+      --gold: #F59E0B;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.65);
+      --skeleton-1: #25211E;
+      --skeleton-2: #312C28;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: calc(110px + env(safe-area-inset-bottom));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* منع تكبير الشاشة التلقائي في سفاري على الآيفون عند الكتابة */
+    input, textarea {
+      font-size: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       الرأس الفاخر (Hero Header)
+    ========================================================================= */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(18, 13, 10, 0.68) 0%, rgba(18, 13, 10, 0.88) 72%, rgba(18, 13, 10, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80') center/cover no-repeat;
+      color: #FFFFFF;
+      padding: 18px 16px 30px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .top-icon-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .hero-brand {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .brand-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(200, 75, 49, 0.38);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-brand h1 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero-brand p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .hero-btn:active {
+      transform: scale(0.96);
+    }
+
+    .hero-btn-whatsapp {
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+    }
+
+    .hero-btn-glass {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* =========================================================================
+       شريط البحث والأقسام المثبت (Sticky Controls)
+    ========================================================================= */
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0 10px;
+      transition: background-color 0.25s ease;
+    }
+
+    [data-theme="dark"] .sticky-controls {
+      background: rgba(18, 16, 14, 0.9);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 44px 11px 40px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .categories-rail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .categories-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill .cat-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(200, 75, 49, 0.28);
+    }
+
+    .cat-pill.active .cat-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       شبكة الوجبات والبطاقات الاحترافية
+    ========================================================================= */
+    .menu-section {
+      padding-top: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .items-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      .dish-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(200, 75, 49, 0.35);
+      }
+    }
+
+    @media (min-width: 680px) {
+      .dish-card {
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+        gap: 0;
+      }
+    }
+
+    .dish-media {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    @media (min-width: 680px) {
+      .dish-media {
+        width: 100%;
+        height: 195px;
+        border-radius: 0;
+      }
+    }
+
+    .dish-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    @media (hover: hover) {
+      .dish-card:hover .dish-media img {
+        transform: scale(1.06);
+      }
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge-popular { background: rgba(217, 119, 6, 0.92); }
+    .badge-spicy { background: rgba(220, 38, 38, 0.92); }
+    .badge-chef { background: rgba(27, 21, 18, 0.88); border: 1px solid rgba(245, 158, 11, 0.6); color: #FDE68A; }
+    .badge-new { background: rgba(22, 163, 74, 0.92); }
+    .badge-default { background: rgba(200, 75, 49, 0.92); }
+
+    .dish-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 680px) {
+      .dish-content {
+        padding: 14px;
+      }
+    }
+
+    .dish-cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .dish-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .dish-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .dish-price {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dish-price span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(200, 75, 49, 0.25);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-add:active {
+      background: var(--primary);
+      color: #FFFFFF;
+      transform: scale(0.95);
+    }
+
+    .inline-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 3px 5px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .step-btn:active {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* =========================================================================
+       شاشة التحميل الهيكلية وحالات الفراغ والخطأ
+    ========================================================================= */
+    .skeleton-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 13px;
+    }
+
+    .skel-box {
+      background: linear-gradient(90deg, var(--skeleton-1) 25%, var(--skeleton-2) 50%, var(--skeleton-1) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 10px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .state-box h3 {
+      color: var(--text);
+      font-size: 1.05rem;
+      margin: 10px 0 6px;
+    }
+
+    .btn-retry {
+      margin-top: 14px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       الشريط العائم للسلة (Floating Cart Pill)
+    ========================================================================= */
+    .floating-cart-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 60;
+      padding: 0 16px;
+      pointer-events: none;
+      transform: translateY(140%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floating-cart-wrap.visible {
+      transform: translateY(0);
+    }
+
+    .floating-cart-btn {
+      pointer-events: auto;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1B1512, #2E241F);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .floating-cart-btn {
+      background: linear-gradient(135deg, var(--primary), #B83D24);
+    }
+
+    .cart-pill-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .cart-count-badge {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-theme="dark"] .cart-count-badge {
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .cart-pill-total {
+      font-size: 0.98rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #FDE68A;
+    }
+
+    /* =========================================================================
+       النوافذ المنبثقة (Bottom Sheet Modal & Cart Drawer)
+    ========================================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 7, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 680px) {
+      .overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      background: var(--surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 680px) {
+      .sheet {
+        border-radius: 24px;
+        transform: translateY(24px) scale(0.97);
+      }
+    }
+
+    .overlay.open .sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sheet-footer {
+      padding: 14px 18px calc(16px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* نافذة تفاصيل الوجبة */
+    .modal-hero-img {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: var(--surface-alt);
+    }
+
+    .modal-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close-float {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(18, 13, 10, 0.65);
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-footer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qty-box button {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary-full {
+      flex: 1;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp-full {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+    }
+
+    /* محتوى سلة الطلبات */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .cart-item-price {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 14px;
+      margin: 14px 0;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .clear-cart-link {
+      background: none;
+      border: none;
+      color: #DC2626;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       التذييل الاحترافي (Footer — أزرار فقط بدون أرقام هواتف)
+    ========================================================================= */
+    .site-footer {
+      margin-top: 42px;
+      padding: 28px 16px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-hours {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* إشعار سريع Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      background: #1B1512;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 120;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- إشعار سريع -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- الرأس الفاخر -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-topbar">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span id="statusText">مفتوح الآن • توصيل سريع</span>
+        </div>
+        <div class="top-icon-group">
+          <button type="button" id="refreshBtn" class="icon-circle-btn" aria-label="تحديث القائمة" title="تحديث القائمة">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <button type="button" id="shareBtn" class="icon-circle-btn" aria-label="مشاركة القائمة" title="مشاركة القائمة">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <button type="button" id="themeToggle" class="icon-circle-btn" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+        </div>
+        <h1 id="restaurantName">مطعم لافورنو — LA FORNO</h1>
+        <p id="restaurantBio">بيتزا إيطالية على الحطب • سماش برغر فاخر • تحضير طازج يومياً</p>
+
+        <div class="hero-actions">
+          <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener" class="hero-btn hero-btn-whatsapp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>تواصل عبر واتساب</span>
+          </a>
+          <a id="heroMapBtn" href="#" target="_blank" rel="noopener" class="hero-btn hero-btn-glass">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>موقع المطعم</span>
+          </a>
+          <a id="heroInstaBtn" href="#" target="_blank" rel="noopener" class="hero-btn hero-btn-glass">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span>حساب إنستغرام</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط البحث والأقسام المثبت -->
+  <nav class="sticky-controls" aria-label="تصفية القائمة">
+    <div class="container">
+      <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن بيتزا، برغر، مشروبات..." autocomplete="off" />
+        <button type="button" id="searchClear" class="search-clear" aria-label="مسح البحث">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="categoriesRail" class="categories-rail" role="tablist"></div>
+    </div>
+  </nav>
+
+  <!-- عرض القائمة -->
+  <main class="container menu-section">
+    <div class="section-header">
+      <h2 id="activeCategoryTitle" class="section-title">جميع الأصناف</h2>
+      <span id="itemsCountLabel" class="items-meta"></span>
+    </div>
+    <div id="menuGrid" class="menu-grid"></div>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-hours" id="footerHours">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>يومياً من 11:00 صباحاً إلى 00:00 ليلاً</span>
+      </div>
+      <div id="footerLinks" class="footer-links"></div>
+      <p id="footerCopy" class="footer-copy"></p>
+    </div>
+  </footer>
+
+  <!-- الشريط العائم للسلة -->
+  <div id="floatingCartWrap" class="floating-cart-wrap">
+    <button type="button" id="openCartBtn" class="floating-cart-btn">
+      <span class="cart-pill-right">
+        <span id="cartCountBadge" class="cart-count-badge">0</span>
+        <span>عرض سلة الطلبات</span>
+      </span>
+      <span id="cartTotalPill" class="cart-pill-total">0 دج</span>
+    </button>
+  </div>
+
+  <!-- نافذة تفاصيل الوجبة -->
+  <div id="dishModalOverlay" class="overlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle">
+      <div class="modal-hero-img">
+        <img id="modalDishImg" src="" alt="" />
+        <span id="modalDishBadge" class="dish-badge" style="display:none;"></span>
+        <button type="button" id="closeDishModal" class="modal-close-float" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div id="modalDishCat" class="dish-cat-tag"></div>
+        <h2 id="modalDishTitle" style="font-size:1.25rem; font-weight:900; margin-bottom:6px;"></h2>
+        <div id="modalDishPrice" style="font-size:1.1rem; font-weight:900; color:var(--primary); margin-bottom:10px;"></div>
+        <p id="modalDishDesc" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;"></p>
+
+        <label for="modalDishNote" class="field-label">ملاحظة خاصة للوجبة (اختياري)</label>
+        <input type="text" id="modalDishNote" class="form-control" placeholder="مثال: بدون بصل، صلصة حارة إضافية..." />
+      </div>
+      <div class="sheet-footer">
+        <div class="modal-footer-row">
+          <div class="qty-box">
+            <button type="button" id="modalQtyMinus" aria-label="تقليل الكمية">−</button>
+            <span id="modalQtyVal">1</span>
+            <button type="button" id="modalQtyPlus" aria-label="زيادة الكمية">+</button>
+          </div>
+          <button type="button" id="modalAddBtn" class="btn-primary-full">إضافة للسلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة سلة الطلبات وإرسال الطلب عبر واتساب -->
+  <div id="cartOverlay" class="overlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="sheet-header">
+        <h2 id="cartTitle">سلة طلباتك</h2>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button type="button" id="clearCartBtn" class="clear-cart-link">تفريغ السلة</button>
+          <button type="button" id="closeCartModal" class="close-btn" aria-label="إغلاق السلة">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div id="cartItemsList"></div>
+
+        <div class="segmented" role="group" aria-label="طريقة الاستلام">
+          <button type="button" class="seg-btn active" data-order-type="توصيل للمنزل">توصيل للمنزل</button>
+          <button type="button" class="seg-btn" data-order-type="استلام من المطعم">استلام من المطعم</button>
+        </div>
+
+        <div class="form-stack">
+          <div>
+            <label for="customerName" class="field-label">الاسم (اختياري)</label>
+            <input type="text" id="customerName" class="form-control" placeholder="اكتب اسمك هنا" />
+          </div>
+          <div id="addressFieldWrap">
+            <label for="customerAddress" class="field-label">عنوان التوصيل</label>
+            <input type="text" id="customerAddress" class="form-control" placeholder="الحي، الشارع، أو نقطة دالة قريبة..." />
+          </div>
+          <div>
+            <label for="orderNotes" class="field-label">ملاحظات إضافية على الطلب (اختياري)</label>
+            <textarea id="orderNotes" class="form-control" rows="2" placeholder="أي تعليمات إضافية للمطعم..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <div class="summary-row">
+          <span>المجموع الإجمالي</span>
+          <span id="cartModalTotal" style="color:var(--primary); font-variant-numeric:tabular-nums;">0 دج</span>
+        </div>
+        <button type="button" id="checkoutWhatsappBtn" class="btn-whatsapp-full">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>تأكيد وإرسال الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. إعدادات المطعم (ملف التخصيص المركزي — لا تُعرض أي أرقام هواتف نصياً)
+    ========================================================================= */
+    const CONFIG = {
+      sheetUrl: "https://docs.google.com/spreadsheets/d/1ESvR0573Cp7n6E0Ir20UL25SsKe3LGWCZXhavRjZskY/edit?usp=drivesdk",
+      restaurantName: "مطعم لافورنو — LA FORNO",
+      restaurantBio: "بيتزا إيطالية على الحطب • سماش برغر فاخر • تحضير طازج يومياً",
+      statusText: "مفتوح الآن • توصيل سريع",
+      workingHours: "يومياً من 11:00 صباحاً إلى 00:00 ليلاً",
+      currency: "دج",
+
+      // ضع رقم واتساب هنا لاحقاً عند الاستلام (مثال: "0550000000") — سيبقى مخفياً خلف الأزرار فقط
+      whatsappNumber: "",
+
+      // روابط الأزرار الرسمية (لا تظهر كنصوص، تعمل كأزرار انتقال مباشرة)
+      instagramUrl: "https://www.instagram.com/instagram/",
+      tiktokUrl: "https://www.tiktok.com/@tiktok",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Restaurant+Alger"
+    };
+
+    /* =========================================================================
+       2. حالة التطبيق الداخلية
+    ========================================================================= */
+    const STORAGE_CART_KEY = "laforno_menu_cart_v1";
+    const STORAGE_THEME_KEY = "laforno_menu_theme_v1";
+
+    const state = {
+      items: [],
+      category: "الكل",
+      search: "",
+      cart: loadSavedCart(),
+      orderType: "توصيل للمنزل",
+      modalItemId: null,
+      modalQty: 1
+    };
+
+    const FALLBACK_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
+          <rect width="500" height="400" fill="#EAE0D5"/>
+          <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6E6259" font-family="sans-serif" font-size="22" font-weight="bold">LA FORNO</text>
+        </svg>`
+      );
+
+    /* =========================================================================
+       3. دوال مساعدة عالية الموثوقية (الأمان، الأسعار، الروابط، CSV)
+    ========================================================================= */
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parsePrice(raw) {
+      if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
+      if (!raw) return 0;
+      let str = String(raw)
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[^\d.,]/g, "")
+        .trim();
+      if (!str) return 0;
+
+      const hasComma = str.includes(",");
+      const hasDot = str.includes(".");
+      if (hasComma && hasDot) {
+        str = str.lastIndexOf(",") > str.lastIndexOf(".")
+          ? str.replace(/\./g, "").replace(",", ".")
+          : str.replace(/,/g, "");
+      } else if (hasComma) {
+        const parts = str.split(",");
+        str = (parts.length === 2 && parts[1].length <= 2)
+          ? str.replace(",", ".")
+          : str.replace(/,/g, "");
+      }
+      const num = parseFloat(str);
+      return Number.isFinite(num) ? Math.round(num * 100) / 100 : 0;
+    }
+
+    function formatNumber(num) {
+      return Number(num || 0).toLocaleString("en-US");
+    }
+
+    function normalizeSheetUrl(url) {
+      let clean = (url || "").trim();
+      if (!clean) return "";
+      if (clean.includes("/pubhtml")) {
+        clean = clean.replace("/pubhtml", "/pub?output=csv");
+      } else if (clean.includes("/edit")) {
+        clean = clean.replace(/\/edit.*$/, "/gviz/tq?tqx=out:csv");
+      }
+      const sep = clean.includes("?") ? "&" : "?";
+      return `${clean}${sep}t=${Date.now()}`;
+    }
+
+    function fixImageUrl(url) {
+      const clean = (url || "").trim();
+      if (!clean) return FALLBACK_SVG;
+      const driveMatch = clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/id=([a-zA-Z0-9_-]+)/);
+      if (clean.includes("drive.google.com") && driveMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return clean;
+    }
+
+    function buildWhatsAppUrl(messageText) {
+      let phone = (CONFIG.whatsappNumber || "").replace(/\D/g, "");
+      if (phone.startsWith("0")) {
+        phone = "213" + phone.substring(1);
+      }
+      const encoded = encodeURIComponent(messageText);
+      return phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    function parseCSV(text) {
+      const cleanText = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (ch === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === "\n" || (ch === "\r" && next === "\n")) && !inQuotes) {
+          if (ch === "\r") i++;
+          row.push(cell.trim());
+          if (row.some(col => col !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+
+      if (cell || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(col => col !== "")) rows.push(row);
+      }
+      return rows;
+    }
+
+    function getBadgeMeta(badge) {
+      const b = (badge || "").trim();
+      if (!b) return null;
+      if (b.includes("الأكثر")) return { text: b, cls: "badge-popular" };
+      if (b.includes("حار")) return { text: b, cls: "badge-spicy" };
+      if (b.includes("الشيف")) return { text: b, cls: "badge-chef" };
+      if (b.includes("جديد")) return { text: b, cls: "badge-new" };
+      return { text: b, cls: "badge-default" };
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    /* =========================================================================
+       4. إدارة السلة والتخزين المحلي
+    ========================================================================= */
+    function loadSavedCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
+      } catch { /* تجاهل في وضع التصفح الخاص */ }
+    }
+
+    function getCartEntry(id) {
+      return state.cart.find(entry => entry.id === id);
+    }
+
+    function addOrUpdateCart(item, qtyDelta, note = null) {
+      const existing = getCartEntry(item.id);
+      if (existing) {
+        existing.qty += qtyDelta;
+        if (note !== null) existing.note = note.trim();
+        if (existing.qty <= 0) {
+          state.cart = state.cart.filter(e => e.id !== item.id);
+        }
+      } else if (qtyDelta > 0) {
+        state.cart.push({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          image: item.image,
+          qty: qtyDelta,
+          note: (note || "").trim()
+        });
+      }
+      saveCart();
+      updateCartUI();
+      renderMenuGrid();
+    }
+
+    function setCartItemQty(id, delta) {
+      const entry = getCartEntry(id);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        state.cart = state.cart.filter(e => e.id !== id);
+      }
+      saveCart();
+      updateCartUI();
+      renderMenuGrid();
+      if (document.getElementById("cartOverlay").classList.contains("open")) {
+        renderCartModal();
+      }
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmount = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      document.getElementById("cartCountBadge").textContent = totalQty;
+      document.getElementById("cartTotalPill").textContent = `${formatNumber(totalAmount)} ${CONFIG.currency}`;
+      document.getElementById("cartModalTotal").textContent = `${formatNumber(totalAmount)} ${CONFIG.currency}`;
+
+      const wrap = document.getElementById("floatingCartWrap");
+      wrap.classList.toggle("visible", totalQty > 0);
+    }
+
+    /* =========================================================================
+       5. تهيئة الواجهة والمظهر
+    ========================================================================= */
+    function initStaticUI() {
+      document.title = `${CONFIG.restaurantName} — القائمة الرقمية`;
+      document.getElementById("restaurantName").textContent = CONFIG.restaurantName;
+      document.getElementById("restaurantBio").textContent = CONFIG.restaurantBio;
+      document.getElementById("statusText").textContent = CONFIG.statusText;
+      document.getElementById("footerHours").querySelector("span").textContent = CONFIG.workingHours;
+      document.getElementById("footerCopy").textContent = `جميع الحقوق محفوظة © ${CONFIG.restaurantName}`;
+
+      const greetingMsg = `السلام عليكم، أتواصل معكم بخصوص قائمة ${CONFIG.restaurantName}.`;
+      const waHref = buildWhatsAppUrl(greetingMsg);
+
+      document.getElementById("heroWhatsappBtn").href = waHref;
+      document.getElementById("heroMapBtn").href = CONFIG.mapsUrl;
+      document.getElementById("heroInstaBtn").href = CONFIG.instagramUrl;
+
+      const footerButtons = [
+        { label: "واتساب المطعم", url: waHref },
+        { label: "حساب إنستغرام", url: CONFIG.instagramUrl },
+        { label: "حساب تيك توك", url: CONFIG.tiktokUrl },
+        { label: "الموقع على الخريطة", url: CONFIG.mapsUrl }
+      ];
+
+      const footerLinks = document.getElementById("footerLinks");
+      footerLinks.innerHTML = footerButtons
+        .filter(b => b.url)
+        .map(b => `<a href="${escapeHTML(b.url)}" target="_blank" rel="noopener" class="footer-btn">${escapeHTML(b.label)}</a>`)
+        .join("");
+
+      const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || "light";
+      applyTheme(savedTheme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem(STORAGE_THEME_KEY, theme); } catch {}
+      const icon = document.getElementById("themeIcon");
+      if (theme === "dark") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    /* =========================================================================
+       6. جلب البيانات من Google Sheets وعرض القائمة
+    ========================================================================= */
+    function renderSkeletons() {
+      const grid = document.getElementById("menuGrid");
+      let html = "";
+      for (let i = 0; i < 6; i++) {
+        html += `
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skel-box" style="width:112px; height:112px; flex-shrink:0;"></div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:10px; justify-content:center;">
+              <div class="skel-box" style="height:12px; width:40%;"></div>
+              <div class="skel-box" style="height:16px; width:80%;"></div>
+              <div class="skel-box" style="height:12px; width:95%;"></div>
+              <div class="skel-box" style="height:26px; width:55%;"></div>
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    async function loadMenuData(isManualRefresh = false) {
+      renderSkeletons();
+      const csvUrl = normalizeSheetUrl(CONFIG.sheetUrl);
+
+      try {
+        const res = await fetch(csvUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        state.items = rows
+          .slice(1)
+          .map((cols, index) => ({
+            id: `dish_${index}_${(cols[1] || "").slice(0, 12)}`,
+            category: (cols[0] || "أصناف أخرى").trim(),
+            name: (cols[1] || "").trim(),
+            description: (cols[2] || "").trim(),
+            price: parsePrice(cols[3]),
+            badge: (cols[4] || "").trim(),
+            image: fixImageUrl(cols[5]),
+            status: (cols[6] || "متوفر").trim()
+          }))
+          .filter(item => item.name !== "" && item.status !== "نفد" && item.status !== "غير متوفر");
+
+        // مزامنة أسعار السلة المحفوظة مع أي تعديل جديد في الجدول
+        state.cart = state.cart
+          .map(cartEntry => {
+            const fresh = state.items.find(i => i.name === cartEntry.name);
+            return fresh ? { ...cartEntry, id: fresh.id, price: fresh.price, image: fresh.image } : null;
+          })
+          .filter(Boolean);
+        saveCart();
+
+        renderCategories();
+        renderMenuGrid();
+        updateCartUI();
+
+        if (isManualRefresh) showToast("تم تحديث القائمة والأسعار بنجاح");
+      } catch (err) {
+        document.getElementById("menuGrid").innerHTML = `
+          <div class="state-box">
+            <h3>تعذر تحميل القائمة حالياً</h3>
+            <p>تأكد من اتصالك بالإنترنت ومن تفعيل صلاحية القراءة في جدول البيانات.</p>
+            <button type="button" class="btn-retry" id="retryLoadBtn">إعادة المحاولة</button>
+          </div>
+        `;
+        document.getElementById("retryLoadBtn").addEventListener("click", () => loadMenuData(true));
+      }
+    }
+
+    function renderCategories() {
+      const rail = document.getElementById("categoriesRail");
+      const counts = new Map();
+      state.items.forEach(i => counts.set(i.category, (counts.get(i.category) || 0) + 1));
+
+      const categories = ["الكل", ...counts.keys()];
+      if (!categories.includes(state.category)) state.category = "الكل";
+
+      rail.innerHTML = categories
+        .map(cat => {
+          const count = cat === "الكل" ? state.items.length : counts.get(cat);
+          const activeClass = cat === state.category ? "active" : "";
+          return `
+            <button type="button" class="cat-pill ${activeClass}" data-cat="${escapeHTML(cat)}" role="tab" aria-selected="${cat === state.category}">
+              <span>${escapeHTML(cat)}</span>
+              <span class="cat-count">${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById("menuGrid");
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = state.items.filter(item => {
+        const matchCat = state.category === "الكل" || item.category === state.category;
+        const matchSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("activeCategoryTitle").textContent =
+        state.category === "الكل" ? "جميع الأصناف" : state.category;
+      document.getElementById("itemsCountLabel").textContent = `${filtered.length} صنف`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="state-box">
+            <h3>لا توجد أصناف مطابقة للبحث</h3>
+            <p>جرّب كلمة بحث أخرى أو اختر قسماً آخر من القائمة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(item => {
+          const badge = getBadgeMeta(item.badge);
+          const inCart = getCartEntry(item.id);
+          const actionHTML = inCart
+            ? `
+              <div class="inline-stepper" data-stop-modal="true">
+                <button type="button" class="step-btn" data-action="dec" data-id="${escapeHTML(item.id)}" aria-label="تقليل">−</button>
+                <span>${inCart.qty}</span>
+                <button type="button" class="step-btn" data-action="inc" data-id="${escapeHTML(item.id)}" aria-label="زيادة">+</button>
+              </div>
+            `
+            : `
+              <button type="button" class="btn-add" data-action="quick-add" data-id="${escapeHTML(item.id)}" data-stop-modal="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>أضف</span>
+              </button>
+            `;
+
+          return `
+            <article class="dish-card" data-open-dish="${escapeHTML(item.id)}">
+              <div class="dish-media">
+                ${badge ? `<span class="dish-badge ${badge.cls}">${escapeHTML(badge.text)}</span>` : ""}
+                <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
+              </div>
+              <div class="dish-content">
+                <div>
+                  <div class="dish-cat-tag">${escapeHTML(item.category)}</div>
+                  <h3 class="dish-title">${escapeHTML(item.name)}</h3>
+                  ${item.description ? `<p class="dish-desc">${escapeHTML(item.description)}</p>` : ""}
+                </div>
+                <div class="dish-footer">
+                  <div class="dish-price">${formatNumber(item.price)} <span>${escapeHTML(CONFIG.currency)}</span></div>
+                  ${actionHTML}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /* =========================================================================
+       7. النوافذ المنبثقة (تفاصيل الوجبة + سلة الطلبات)
+    ========================================================================= */
+    function openOverlay(id) {
+      const el = document.getElementById(id);
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAllOverlays() {
+      ["dishModalOverlay", "cartOverlay"].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove("open");
+        el.setAttribute("aria-hidden", "true");
+      });
+      document.body.style.overflow = "";
+    }
+
+    function openDishModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+
+      const existing = getCartEntry(id);
+      state.modalItemId = id;
+      state.modalQty = existing ? existing.qty : 1;
+
+      document.getElementById("modalDishImg").src = item.image;
+      document.getElementById("modalDishImg").alt = item.name;
+      document.getElementById("modalDishCat").textContent = item.category;
+      document.getElementById("modalDishTitle").textContent = item.name;
+      document.getElementById("modalDishPrice").textContent = `${formatNumber(item.price)} ${CONFIG.currency}`;
+      document.getElementById("modalDishDesc").textContent = item.description || "محضّر طازجاً يومياً بأجود المكونات.";
+      document.getElementById("modalDishNote").value = existing ? existing.note : "";
+
+      const badgeEl = document.getElementById("modalDishBadge");
+      const badge = getBadgeMeta(item.badge);
+      if (badge) {
+        badgeEl.textContent = badge.text;
+        badgeEl.className = `dish-badge ${badge.cls}`;
+        badgeEl.style.display = "inline-block";
+      } else {
+        badgeEl.style.display = "none";
+      }
+
+      updateModalPriceBtn(item);
+      openOverlay("dishModalOverlay");
+    }
+
+    function updateModalPriceBtn(item) {
+      document.getElementById("modalQtyVal").textContent = state.modalQty;
+      const total = item.price * state.modalQty;
+      const existing = getCartEntry(item.id);
+      const label = existing ? "تحديث السلة" : "أضف إلى السلة";
+      document.getElementById("modalAddBtn").textContent = `${label} — ${formatNumber(total)} ${CONFIG.currency}`;
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      if (state.cart.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding:26px 0; color:var(--text-muted); font-weight:700;">سلتك فارغة حالياً.</div>`;
+        updateCartUI();
+        return;
+      }
+
+      list.innerHTML = state.cart
+        .map(entry => `
+          <div class="cart-item">
+            <img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.name)}" onerror="this.src='${FALLBACK_SVG}'" />
+            <div class="cart-item-info">
+              <div class="cart-item-title">${escapeHTML(entry.name)}</div>
+              ${entry.note ? `<div class="cart-item-note">ملاحظة: ${escapeHTML(entry.note)}</div>` : ""}
+              <div class="cart-item-price">${formatNumber(entry.price * entry.qty)} ${escapeHTML(CONFIG.currency)}</div>
+            </div>
+            <div class="inline-stepper">
+              <button type="button" class="step-btn" data-cart-action="dec" data-id="${escapeHTML(entry.id)}">−</button>
+              <span>${entry.qty}</span>
+              <button type="button" class="step-btn" data-cart-action="inc" data-id="${escapeHTML(entry.id)}">+</button>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      updateCartUI();
+    }
+
+    function sendOrderToWhatsApp() {
+      if (state.cart.length === 0) {
+        showToast("أضف وجبة واحدة على الأقل قبل إرسال الطلب");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      if (state.orderType === "توصيل للمنزل" && !address) {
+        document.getElementById("customerAddress").focus();
+        showToast("يرجى إدخال عنوان التوصيل أولاً");
+        return;
+      }
+
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const lines = [
+        `طلب جديد — ${CONFIG.restaurantName}`,
+        `──────────────────`,
+        ...state.cart.map((item, idx) => {
+          const itemLine = `${idx + 1}. ${item.name} × ${item.qty} = ${formatNumber(item.price * item.qty)} ${CONFIG.currency}`;
+          return item.note ? `${itemLine}\n   ↳ ملاحظة: ${item.note}` : itemLine;
+        }),
+        `──────────────────`,
+        `المجموع الإجمالي: ${formatNumber(total)} ${CONFIG.currency}`,
+        `طريقة الاستلام: ${state.orderType}`
+      ];
+
+      if (name) lines.push(`الاسم: ${name}`);
+      if (state.orderType === "توصيل للمنزل" && address) lines.push(`عنوان التوصيل: ${address}`);
+      if (notes) lines.push(`ملاحظات إضافية: ${notes}`);
+
+      window.open(buildWhatsAppUrl(lines.join("\n")), "_blank", "noopener");
+    }
+
+    /* =========================================================================
+       8. ربط الأحداث (Event Delegation)
+    ========================================================================= */
+    function bindEvents() {
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", () => loadMenuData(true));
+
+      document.getElementById("shareBtn").addEventListener("click", async () => {
+        const shareData = { title: CONFIG.restaurantName, text: CONFIG.restaurantBio, url: window.location.href };
+        if (navigator.share) {
+          try { await navigator.share(shareData); } catch {}
+        } else {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast("تم نسخ رابط القائمة بنجاح");
+          } catch {
+            showToast("انسخ الرابط من شريط العنوان لمشاركته");
+          }
+        }
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      searchInput.addEventListener("input", e => {
+        state.search = e.target.value;
+        searchClear.classList.toggle("visible", state.search.length > 0);
+        renderMenuGrid();
+      });
+      searchClear.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        renderMenuGrid();
+        searchInput.focus();
+      });
+
+      document.getElementById("categoriesRail").addEventListener("click", e => {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        state.category = btn.getAttribute("data-cat");
+        renderCategories();
+        renderMenuGrid();
+      });
+
+      document.getElementById("menuGrid").addEventListener("click", e => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          const action = actionBtn.getAttribute("data-action");
+          const id = actionBtn.getAttribute("data-id");
+          const item = state.items.find(i => i.id === id);
+          if (!item) return;
+
+          if (action === "quick-add") {
+            addOrUpdateCart(item, 1);
+            showToast(`تمت إضافة "${item.name}" إلى السلة`);
+          } else if (action === "inc") {
+            setCartItemQty(id, 1);
+          } else if (action === "dec") {
+            setCartItemQty(id, -1);
+          }
+          return;
+        }
+
+        if (e.target.closest("[data-stop-modal]")) return;
+        const card = e.target.closest("[data-open-dish]");
+        if (card) openDishModal(card.getAttribute("data-open-dish"));
+      });
+
+      document.getElementById("modalQtyMinus").addEventListener("click", () => {
+        if (state.modalQty > 1) {
+          state.modalQty--;
+          const item = state.items.find(i => i.id === state.modalItemId);
+          if (item) updateModalPriceBtn(item);
+        }
+      });
+
+      document.getElementById("modalQtyPlus").addEventListener("click", () => {
+        state.modalQty++;
+        const item = state.items.find(i => i.id === state.modalItemId);
+        if (item) updateModalPriceBtn(item);
+      });
+
+      document.getElementById("modalAddBtn").addEventListener("click", () => {
+        const item = state.items.find(i => i.id === state.modalItemId);
+        if (!item) return;
+        const note = document.getElementById("modalDishNote").value;
+        const existing = getCartEntry(item.id);
+        const delta = existing ? state.modalQty - existing.qty : state.modalQty;
+
+        if (existing) {
+          existing.qty = state.modalQty;
+          existing.note = note.trim();
+          saveCart();
+          updateCartUI();
+          renderMenuGrid();
+        } else {
+          addOrUpdateCart(item, delta, note);
+        }
+
+        closeAllOverlays();
+        showToast(`تم حفظ "${item.name}" في السلة`);
+      });
+
+      document.getElementById("openCartBtn").addEventListener("click", () => {
+        renderCartModal();
+        openOverlay("cartOverlay");
+      });
+
+      document.getElementById("cartItemsList").addEventListener("click", e => {
+        const btn = e.target.closest("[data-cart-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-cart-action");
+        const id = btn.getAttribute("data-id");
+        setCartItemQty(id, action === "inc" ? 1 : -1);
+      });
+
+      document.getElementById("clearCartBtn").addEventListener("click", () => {
+        state.cart = [];
+        saveCart();
+        updateCartUI();
+        renderMenuGrid();
+        closeAllOverlays();
+        showToast("تم تفريغ السلة");
+      });
+
+      document.querySelectorAll("[data-order-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.orderType = btn.getAttribute("data-order-type");
+          document.querySelectorAll("[data-order-type]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("addressFieldWrap").style.display =
+            state.orderType === "توصيل للمنزل" ? "block" : "none";
+        });
+      });
+
+      document.getElementById("checkoutWhatsappBtn").addEventListener("click", sendOrderToWhatsApp);
+
+      document.getElementById("closeDishModal").addEventListener("click", closeAllOverlays);
+      document.getElementById("closeCartModal").addEventListener("click", closeAllOverlays);
+
+      ["dishModalOverlay", "cartOverlay"].forEach(id => {
+        document.getElementById(id).addEventListener("click", e => {
+          if (e.target.id === id) closeAllOverlays();
+        });
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") closeAllOverlays();
+      });
+    }
+
+    // التشغيل الأولي
+    initStaticUI();
+    bindEvents();
+    updateCartUI();
+    loadMenuData();
+  </script>
+</body>
+</html>
